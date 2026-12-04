@@ -9,3 +9,10 @@ def project(points,fx,fy,cx,cy):
     v = fy * points[:,1] / points[:,2] + cy
     return (np.stack([u,v], axis=1))
 
+def depth_to_points(depth, fx, fy, cx, cy):
+    (h,w) = depth.shape;
+    (u,v) = np.meshgrid(np.arange(w), np.arange(h))
+    u_flat = u.reshape(-1)
+    v_flat = v.reshape(-1)
+    depth_flat = depth.reshape(-1)
+    return unproject(u_flat, v_flat, depth_flat,fx, fy, cx, cy)
